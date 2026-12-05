@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -39,7 +39,7 @@ try {
     git('checkout', '-B', 'gh-pages', 'FETCH_HEAD');
   }
   for (const entry of await readdir(checkout)) {
-    if (entry !== '.git') await rm(join(checkout, entry), { recursive: true, force: true });
+    if (entry !== '.git' && entry !== 'CNAME') await rm(join(checkout, entry), { recursive: true, force: true });
   }
   await cp(output, checkout, { recursive: true });
   await writeFile(join(checkout, '.nojekyll'), '');
@@ -53,7 +53,14 @@ try {
   } else {
     console.log('The published branch already matches this build.');
   }
-  console.log('Published branch: https://mtvare6.github.io/Asphaleia/');
+  let siteUrl = 'https://mtvare6.github.io/Asphaleia/';
+  try {
+    const domain = (await readFile(join(checkout, 'CNAME'), 'utf8')).trim();
+    if (domain) siteUrl = `https://${domain}/`;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  console.log(`Published branch: ${siteUrl}`);
 } finally {
   await rm(checkout, { recursive: true, force: true });
 }
