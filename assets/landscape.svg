@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eddfb9"/><stop offset=".7" stop-color="#eeead9"/><stop offset="1" stop-color="#c7cbb1"/></linearGradient>
+  <linearGradient id="near" x2=".2" y2="1"><stop stop-color="#b0b58a"/><stop offset="1" stop-color="#738b65"/></linearGradient>
+  <linearGradient id="river" x2=".4" y2="1"><stop stop-color="#eeeddb"/><stop offset="1" stop-color="#d8ddc6"/></linearGradient>
+  <radialGradient id="fade"><stop offset=".38" stop-color="white"/><stop offset=".66" stop-color="white" stop-opacity=".93"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edges"><ellipse cx="480" cy="221" rx="420" ry="196" fill="url(#fade)"/></mask>
+  <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="mist"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ </defs>
+ <g mask="url(#edges)">
+  <g filter="url(#paper)">
+   <path fill="url(#sky)" d="M30 15h900v420H30z"/>
+   <circle cx="568" cy="115" r="37" fill="#e0c18b" opacity=".62" filter="url(#soft)"/>
+   <g filter="url(#soft)">
+    <path d="M-40 242Q90 178 210 203T422 191T646 193T1000 181V430H-40Z" fill="#c3c7ac"/>
+    <path d="M-40 227Q93 194 206 233T434 222T676 215T1000 241V430H-40Z" fill="#aeb99c"/>
+    <path d="M-40 270Q77 224 198 256T423 252Q541 204 669 235T1000 234V430H-40Z" fill="#95a688"/>
+    <path d="M-40 286Q123 243 290 282Q400 308 497 280Q598 248 703 276T1000 279V430H-40Z" fill="url(#near)"/>
+    <path d="M589 243Q558 255 567 265Q580 279 535 286Q455 298 474 314Q504 332 455 344Q378 366 359 438H573Q523 384 549 361Q573 338 548 323Q529 309 569 295Q604 279 592 267Q582 256 604 245Z" fill="url(#river)" opacity=".92"/>
+    <path d="M0 361Q136 314 282 339T439 400L425 450H0Z" fill="#879774"/>
+    <path d="M959 316Q798 282 718 334T551 395L597 450H960Z" fill="#7e936d" opacity=".75"/>
+   </g>
+   <path d="M98 213Q375 177 727 209T897 224" stroke="#f6f2df" stroke-width="24" fill="none" opacity=".5" filter="url(#mist)"/>
+   <ellipse cx="473" cy="390" rx="365" ry="51" fill="#e1e0c8" opacity=".38" filter="url(#mist)"/>
+   <g fill="#6f815e" opacity=".5" filter="url(#soft)"><ellipse cx="245" cy="280" rx="10" ry="25"/><ellipse cx="258" cy="282" rx="9" ry="19"/><ellipse cx="725" cy="270" rx="8" ry="24"/></g>
+  </g>
+ </g>
+</svg>
