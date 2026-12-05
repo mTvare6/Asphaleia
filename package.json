@@ -5,6 +5,7 @@
   "description": "A quiet introduction to context-aware family online safety.",
   "scripts": {
     "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && node scripts/deploy-pages.mjs"
   }
 }
